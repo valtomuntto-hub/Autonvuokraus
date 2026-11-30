@@ -36,6 +36,7 @@ CREATE TABLE vuokraukset (
   auto_id INT,
   asiakas_id INT,
   pvm DATE,
+  lopetuspvm DATE NULL,
   palautettu DATE NULL DEFAULT NULL
 ) DEFAULT CHARSET=utf8mb4;
 
