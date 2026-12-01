@@ -15,7 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($virhe == '') {
         // 1) uusi rivi sopimus-tauluun
-        $sql = "INSERT INTO vuokraukset (asiakas_id, auto_id, pvm, palautettu) VALUES (?, ?, ?, ?)";
+        $sql = "INSERT INTO vuokraukset (asiakas_id, auto_id, pvm, loppupvm) VALUES (?, ?, ?, ?)";
         $stmt = mysqli_prepare($yhteys, $sql);
         mysqli_stmt_bind_param($stmt, "iiss", $asiakasid, $autoid, $aloituspvm, $lopetuspvm);
         if (mysqli_stmt_execute($stmt)) {

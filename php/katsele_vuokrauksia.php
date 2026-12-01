@@ -1,6 +1,6 @@
 <?php
 require_once('db.php');
-$sql = "SELECT v.vuokraus_id, v.pvm, v.palautettu,
+$sql = "SELECT v.vuokraus_id, v.pvm, v.loppupvm, v.palautettu,
                a.etunimi, a.sukunimi,
                au.rekisterinumero, au.merkki, au.malli
         FROM vuokraukset v
@@ -26,7 +26,6 @@ $tulos = mysqli_query($yhteys, $sql);
         <th>Asiakas</th>
         <th>Auto</th>
         <th>Rekisterinumero</th>
-        <th>Vuokrauspäivä</th>
         <th>Tila</th>
     </tr>
 <?php while ($rivi = mysqli_fetch_assoc($tulos)) { ?>
@@ -35,7 +34,6 @@ $tulos = mysqli_query($yhteys, $sql);
         <!-- TEE: auto (valmistaja + malli) ja päivät muodossa d.m.Y -->
         <td><?= htmlspecialchars($rivi['merkki'] . " " . $rivi['malli']) ?></td>
         <td><?= htmlspecialchars($rivi['rekisterinumero']) ?></td>
-        <td><?= date('d.m.Y', strtotime($rivi['pvm'])) ?></td>
         <td>
             <?php if ($rivi['palautettu'] === null) { ?>
                 Vuokrattu
