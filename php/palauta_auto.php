@@ -42,7 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 
 // Valikkoon vain palauttamattomat vuokraukset
-$sql = "SELECT v.vuokraus_id, v.lopetuspvm, a.etunimi, a.sukunimi, au.rekisterinumero, au.malli
+$sql = "SELECT v.vuokraus_id, v.pvm, a.etunimi, a.sukunimi, au.rekisterinumero, au.malli
         FROM vuokraukset v
         JOIN asiakkaat a ON v.asiakas_id = a.asiakas_id
         JOIN autot au ON v.auto_id = au.auto_id
@@ -70,7 +70,7 @@ $vuokraukset = mysqli_query($yhteys, $sql);
             <?php while ($rivi = mysqli_fetch_assoc($vuokraukset)) { ?>
                 <option value="<?= (int)$rivi['vuokraus_id'] ?>">
                     <?= htmlspecialchars($rivi['etunimi'] . " " . $rivi['sukunimi'] . " - " . $rivi['rekisterinumero'] . " " . $rivi['malli']) ?>
-                    <?php if ($rivi['lopetuspvm'] !== null) { ?>(päättyy <?= date('d.m.Y', strtotime($rivi['lopetuspvm'])) ?>)<?php } ?>
+                   (päivä <?= date('d.m.Y', strtotime($rivi['pvm'])) ?>)
                 </option>
             <?php } ?>
         </select>
